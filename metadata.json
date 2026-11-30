@@ -1,0 +1,6 @@
+{
+  "name": "StudyFlow AI",
+  "description": "Minimalist liquid-glass study suite featuring an AI coach, study planner, note summarizer, quiz generator, focus timer, and progress dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

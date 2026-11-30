@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "users": {
+      "path": "users/{userId}",
+      "type": "document",
+      "description": "User profile, streak tracking, study targets, and preference settings.",
+      "fields": {
+        "uid": { "type": "string", "description": "Unique user ID matching Auth UID" },
+        "email": { "type": "string", "description": "User email address" },
+        "displayName": { "type": "string", "description": "Display name" },
+        "photoURL": { "type": "string", "description": "Avatar photo URL" },
+        "dailyGoalMinutes": { "type": "number", "description": "Target study minutes per day" },
+        "streakDays": { "type": "number", "description": "Current active daily study streak" },
+        "lastStudiedDate": { "type": "string", "description": "ISO string YYYY-MM-DD of last completed session" },
+        "createdAt": { "type": "timestamp", "description": "Account creation timestamp" }
+      }
+    },
+    "plans": {
+      "path": "users/{userId}/plans/{planId}",
+      "type": "document",
+      "description": "Study schedule and tasks generated or managed by user",
+      "fields": {
+        "title": { "type": "string", "description": "Task name" },
+        "subject": { "type": "string", "description": "Subject or topic" },
+        "estimatedMinutes": { "type": "number", "description": "Estimated duration in minutes" },
+        "completed": { "type": "boolean", "description": "Task completion state" },
+        "dueDate": { "type": "string", "description": "Due date ISO string" },
+        "priority": { "type": "string", "description": "low, medium, or high" },
+        "createdAt": { "type": "timestamp", "description": "Task creation date" }
+      }
+    },
+    "notes": {
+      "path": "users/{userId}/notes/{noteId}",
+      "type": "document",
+      "description": "Summarized study notes and generated key takeaways",
+      "fields": {
+        "title": { "type": "string", "description": "Note title" },
+        "subject": { "type": "string", "description": "Subject area" },
+        "rawContent": { "type": "string", "description": "Original user notes or pasted text" },
+        "summary": { "type": "string", "description": "AI-generated executive summary" },
+        "keyPoints": { "type": "array", "description": "List of core concepts" },
+        "flashcards": { "type": "array", "description": "Generated question/answer pairs" },
+        "updatedAt": { "type": "timestamp", "description": "Last modified timestamp" }
+      }
+    },
+    "quizzes": {
+      "path": "users/{userId}/quizzes/{quizId}",
+      "type": "document",
+      "description": "Generated practice quizzes and user score histories",
+      "fields": {
+        "title": { "type": "string", "description": "Quiz title" },
+        "subject": { "type": "string", "description": "Subject topic" },
+        "difficulty": { "type": "string", "description": "Easy, Medium, or Hard" },
+        "questions": { "type": "array", "description": "List of MCQs with question, options, correctIndex, explanation" },
+        "attempts": { "type": "array", "description": "List of prior test runs with score and timestamp" },
+        "createdAt": { "type": "timestamp", "description": "Quiz creation timestamp" }
+      }
+    },
+    "sessions": {
+      "path": "users/{userId}/sessions/{sessionId}",
+      "type": "document",
+      "description": "Log of completed study focus sessions",
+      "fields": {
+        "subject": { "type": "string", "description": "Subject studied" },
+        "durationMinutes": { "type": "number", "description": "Duration in minutes" },
+        "type": { "type": "string", "description": "pomodoro, stopwatch, or practice" },
+        "completedAt": { "type": "timestamp", "description": "Completion timestamp" }
+      }
+    }
+  }
+}
